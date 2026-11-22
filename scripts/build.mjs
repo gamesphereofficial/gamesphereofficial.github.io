@@ -36,6 +36,7 @@ const scratchRenderPlugin = {
 
 await mkdir("dist", { recursive: true });
 await copyFile("index.html", "dist/index.html");
+await copyFile("favicon.png", "dist/favicon.png");
 await copyFile("admin.html", "dist/admin.html");
 await copyFile("signin.html", "dist/signin.html");
 await copyFile("node_modules/lzma/src/lzma-min.js", "lzma-min.js");
