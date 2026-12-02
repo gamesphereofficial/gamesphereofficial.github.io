@@ -18,5 +18,6 @@ published/
 /scratch-player.js
 /scratch-runtime.js
 /retro-player.js
+/downloadable-games.js
 /chunks/
 application/exe/release-*/

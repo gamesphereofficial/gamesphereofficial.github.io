@@ -3,6 +3,10 @@ import {
   resolveGameAssetPath,
   unpackLocalGameAsync
 } from "./local-game-archive.js";
+import {
+  getJavaScriptAssetReferences,
+  rewriteJavaScriptAssetReferences
+} from "./local-game-assets.js";
 import { getAssetMimeType } from "./asset-mime-types.js";
 import { createGDevelopProgressBridge } from "./local-game-progress.js";
 import {
@@ -43,6 +47,40 @@ function preserveSuffix(originalReference, mappedUrl) {
   return suffixIndex < 0 ? mappedUrl : `${mappedUrl}${originalReference.slice(suffixIndex)}`;
 }
 
+async function prepareJavaScriptAssetUrls(files, fileUrls) {
+  const states = new Map();
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+
+  async function prepare(path) {
+    if (!/\.(?:c|m)?js$/i.test(path)) return fileUrls.get(path);
+    if (states.get(path) === "ready") return fileUrls.get(path);
+    if (states.get(path) === "preparing") return fileUrls.get(path);
+    states.set(path, "preparing");
+
+    const source = decoder.decode(files.get(path));
+    for (const reference of getJavaScriptAssetReferences(source)) {
+      const assetPath = resolveGameAssetPath(reference, path);
+      if (assetPath && files.has(assetPath)) await prepare(assetPath);
+    }
+
+    const rewritten = rewriteJavaScriptAssetReferences(source, path, fileUrls);
+    if (rewritten !== source) {
+      fileUrls.set(path, await toDataUrl(
+        path,
+        encoder.encode(rewritten),
+        () => {}
+      ));
+    }
+    states.set(path, "ready");
+    return fileUrls.get(path);
+  }
+
+  for (const [path] of files) {
+    if (/\.(?:c|m)?js$/i.test(path)) await prepare(path);
+  }
+}
+
 function rewriteCss(css, currentPath, fileUrls) {
   return css.replace(/url\(\s*(["']?)(.*?)\1\s*\)/gi, (match, quote, reference) => {
     const assetPath = resolveGameAssetPath(reference, currentPath);
@@ -57,7 +95,7 @@ function createRuntimeBridge(assetMap) {
 }
 
 function createDocumentReadyBridge(token) {
-  return `<script>window.addEventListener("load",()=>parent.postMessage({source:"gamesphere-local-game",token:${JSON.stringify(token)},type:"document-ready"},"*"),{once:true});</script>`;
+  return `<script>(()=>{const token=${JSON.stringify(token)};const send=message=>parent.postMessage({source:"gamesphere-local-game",token,type:"error",message},"*");window.addEventListener("error",event=>send(event.message||"A game script failed to load."));window.addEventListener("unhandledrejection",event=>send(event.reason&&event.reason.message?String(event.reason.message):"A game startup task failed."));window.addEventListener("load",()=>parent.postMessage({source:"gamesphere-local-game",token,type:"document-ready"},"*"),{once:true})})();</script>`;
 }
 
 function loadInitialGDevelopLocalStorage(namespace) {
@@ -119,6 +157,7 @@ async function createGameDocument(
     });
     fileUrls.set(path, dataUrl);
   }));
+  await prepareJavaScriptAssetUrls(files, fileUrls);
 
   let initialLocalStorage = {};
   let storageInitializationError = "";
@@ -198,6 +237,12 @@ async function createGameDocument(
   });
   parsed.querySelectorAll("[style]").forEach(element => {
     element.setAttribute("style", rewriteCss(element.getAttribute("style"), entryPath, fileUrls));
+  });
+  parsed.querySelectorAll("script:not([src])").forEach(script => {
+    if (!script.type || script.type === "module" ||
+        script.type === "text/javascript" || script.type === "application/javascript") {
+      script.textContent = rewriteJavaScriptAssetReferences(script.textContent, entryPath, fileUrls);
+    }
   });
 
   const policy = parsed.createElement("meta");

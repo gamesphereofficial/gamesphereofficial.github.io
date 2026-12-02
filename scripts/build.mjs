@@ -104,6 +104,15 @@ await build({
 });
 await copyFile("retro-player.js", "dist/retro-player.js");
 await build({
+  entryPoints: ["scripts/downloadable-games.js"],
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: ["es2020"],
+  outfile: "downloadable-games.js"
+});
+await copyFile("downloadable-games.js", "dist/downloadable-games.js");
+await build({
   entryPoints: ["scripts/scratch-runtime.js"],
   bundle: true,
   format: "iife",

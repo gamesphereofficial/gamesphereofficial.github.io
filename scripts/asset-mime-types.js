@@ -186,6 +186,10 @@ const MIME_TYPES = {
 
 export function getAssetMimeType(path, bytes) {
   const extension = path.split(".").pop()?.toLowerCase();
+  if (extension === "tsx" && bytes) {
+    const prefix = new TextDecoder().decode(bytes.subarray(0, 512)).trimStart();
+    if (/^(?:<\?xml\b|<tileset\b)/i.test(prefix)) return "application/xml";
+  }
   if (extension === "ts" && bytes) {
     for (let offset = 0; offset < Math.min(bytes.length, 188 * 3); offset += 188) {
       if (bytes[offset] !== 0x47) return "application/typescript";
