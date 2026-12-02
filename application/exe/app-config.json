@@ -1,4 +1,5 @@
 {
   "appUrl": "gamesphere://app/index.html",
-  "auth0Domain": ""
+  "auth0Domain": "",
+  "firebaseAuthDomain": "gamesphere-97d1d.firebaseapp.com"
 }

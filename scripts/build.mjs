@@ -49,21 +49,19 @@ const siteKey = process.env.GAMESPHERE_TURNSTILE_SITE_KEY || "";
 if (process.env.NODE_ENV === "production" && !siteKey) {
   throw new Error("Set GAMESPHERE_TURNSTILE_SITE_KEY before building for production.");
 }
-const authConnections = {
-  google: process.env.GAMESPHERE_AUTH0_GOOGLE_CONNECTION || "google-oauth2",
-  microsoft: process.env.GAMESPHERE_AUTH0_MICROSOFT_CONNECTION || "windowslive",
-  yahoo: process.env.GAMESPHERE_AUTH0_YAHOO_CONNECTION || "yahoo",
-  facebook: process.env.GAMESPHERE_AUTH0_FACEBOOK_CONNECTION || "facebook",
-  apple: process.env.GAMESPHERE_AUTH0_APPLE_CONNECTION || "apple",
-  epic: process.env.GAMESPHERE_AUTH0_EPIC_CONNECTION || "",
-  gamesphere: process.env.GAMESPHERE_AUTH0_GAMESPHERE_CONNECTION || "Username-Password-Authentication"
+const firebase = {
+  apiKey: process.env.GAMESPHERE_FIREBASE_API_KEY || "AIzaSyCjWYoKSZGa3wy5ls197wgWV8tYpNrp94A",
+  authDomain: process.env.GAMESPHERE_FIREBASE_AUTH_DOMAIN || "gamesphere-97d1d.firebaseapp.com",
+  projectId: process.env.GAMESPHERE_FIREBASE_PROJECT_ID || "gamesphere-97d1d",
+  storageBucket: process.env.GAMESPHERE_FIREBASE_STORAGE_BUCKET || "gamesphere-97d1d.firebasestorage.app",
+  messagingSenderId: process.env.GAMESPHERE_FIREBASE_MESSAGING_SENDER_ID || "775262002375",
+  appId: process.env.GAMESPHERE_FIREBASE_APP_ID || "1:775262002375:web:26fd993e5dbe8af083f2e2",
+  measurementId: process.env.GAMESPHERE_FIREBASE_MEASUREMENT_ID || "G-NB2W4PCRN4"
 };
-const authDomain = process.env.GAMESPHERE_AUTH0_DOMAIN || "";
-const authClientId = process.env.GAMESPHERE_AUTH0_CLIENT_ID || "";
 const browserConfig = `window.GAMESPHERE_CONFIG = ${JSON.stringify({
   turnstileSiteKey: siteKey,
   romApiOrigin: process.env.GAMESPHERE_ROM_API_ORIGIN || "https://gamesphere.pages.dev",
-  auth0: { domain: authDomain, clientId: authClientId, connections: authConnections }
+  firebase
 })};\n`;
 await writeFile("gamesphere-config.js", browserConfig, "utf8");
 await writeFile("dist/gamesphere-config.js", browserConfig, "utf8");

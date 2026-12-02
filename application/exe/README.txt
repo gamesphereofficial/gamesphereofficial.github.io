@@ -22,7 +22,7 @@ BUILD THE WINDOWS INSTALLER
 
 4. The versioned installer will be created in:
 
-     application\exe\release\GameSphere-Setup-1.0.2.exe
+     application\exe\release\GameSphere-Setup-1.0.3.exe
 
 The first build needs an internet connection to download Electron and its
 packaging tools. The Windows installer is unsigned, so Windows SmartScreen may

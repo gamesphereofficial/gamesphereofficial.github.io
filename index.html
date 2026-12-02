@@ -347,7 +347,7 @@
           <div class="upload-copy">
             <h2>Publish your HTML5 game</h2>
             <p>Upload an HTML file for a self-contained game, or a ZIP export from GDevelop or another HTML5 engine. ZIPs can include referenced image, 3D, audio/video, font, shader, JSON/XML, WASM, and other game assets. GameSphere serves these files to the game; the game engine must support decoding or using each format. Executables, installers, documents, and archives are not playable HTML5 assets.</p>
-            <p class="launcher-help" id="launcherHelp">A single HTML file can run locally when its code and assets are embedded or use public HTTPS URLs. Choose ZIP for games that need separate files. Online Auth0/Firebase sign-in also requires the game owner to authorize GameSphere's hosted game domain in their provider project.</p>
+            <p class="launcher-help" id="launcherHelp">A single HTML file can run locally when its code and assets are embedded or use public HTTPS URLs. Choose ZIP for games that need separate files. GameSphere account sign-in uses Firebase; games that implement their own sign-in must authorize their own hosted game domain in their provider project.</p>
           </div>
         </div>
         <div class="upload-actions" style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
@@ -435,7 +435,7 @@
   <section class="game-modal" id="local-game-modal" role="dialog" aria-modal="true" aria-labelledby="local-game-title" hidden>
     <div class="game-modal-panel">
       <header class="game-modal-head"><h2 id="local-game-title">Game</h2><div class="game-modal-actions"><button class="game-modal-fullscreen" id="local-game-fullscreen" type="button" aria-label="Enter full screen">⛶ Full screen</button><button class="game-modal-close" id="local-game-close" type="button" aria-label="Close game">×</button></div></header>
-      <p class="game-modal-note">Running this selected HTML5 game locally in an isolated frame. Game progress is not uploaded to GameSphere. Provider sign-in may require the online game because local browser origins are not accepted by many Auth0/Firebase projects.</p>
+      <p class="game-modal-note">Running this selected HTML5 game locally in an isolated frame. Game progress is not uploaded to GameSphere. A game's own provider sign-in may require its online URL because local browser origins are not accepted by many identity providers.</p>
       <div class="game-stage">
         <iframe class="game-modal-frame" id="local-game-frame" title="Locally running game" sandbox="allow-scripts allow-forms allow-pointer-lock allow-downloads allow-presentation allow-popups allow-popups-to-escape-sandbox" allow="autoplay; fullscreen; gamepad"></iframe>
         <div class="game-loading" id="local-game-loading" role="status" aria-live="polite">

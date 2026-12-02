@@ -1,124 +1,122 @@
-import { createAuth0Client } from "@auth0/auth0-spa-js";
+import { browserLocalPersistence, onAuthStateChanged, setPersistence, signInWithPopup, signOut } from "firebase/auth";
+import { createFirebaseAuthProvider } from "./firebase-auth-providers.js";
+import { getGameSphereAuth } from "./firebase-app.js";
 
-const config = window.GAMESPHERE_CONFIG?.auth0;
 const status = document.getElementById("signin-status");
 const setupNote = document.getElementById("setup-note");
 const signinContent = document.getElementById("signin-content");
 const accountPanel = document.getElementById("account-panel");
-const callbackUrl = new URL("/signin.html", window.location.origin).href;
 const requestedReturn = new URLSearchParams(window.location.search).get("returnTo");
 const returnTo = requestedReturn && requestedReturn.startsWith("/") &&
   !requestedReturn.startsWith("//") && !requestedReturn.includes("\\")
   ? requestedReturn
   : "/";
+const providerNames = {
+  google: "Google",
+  facebook: "Facebook",
+  twitter: "X / Twitter",
+  github: "GitHub",
+  yahoo: "Yahoo",
+  apple: "Apple",
+  microsoft: "Microsoft"
+};
 
 function showStatus(message, isError = false) {
   status.textContent = message;
   status.style.color = isError ? "#ffaaa8" : "";
 }
 
-function configuredConnection(name) {
-  return typeof config?.connections?.[name] === "string" && config.connections[name].trim().length > 0;
-}
-
-let auth0Client;
-
-async function showSignedIn(user) {
+function showSignedIn(user) {
   signinContent.hidden = true;
   accountPanel.hidden = false;
-  document.getElementById("account-name").textContent = user.name || user.email || "GameSphere player";
+  document.getElementById("account-name").textContent =
+    user.displayName || user.email || "GameSphere player";
   document.getElementById("continue-link").href = returnTo;
 }
 
+function firebaseErrorMessage(error) {
+  switch (error?.code) {
+    case "auth/operation-not-allowed":
+      return "Enable this sign-in provider in Firebase Console under Authentication → Sign-in method.";
+    case "auth/unauthorized-domain":
+      return "Add this website's hostname to Firebase Console → Authentication → Settings → Authorized domains.";
+    case "auth/popup-blocked":
+      return "The sign-in popup was blocked. Allow popups for this site and try again.";
+    case "auth/popup-closed-by-user":
+      return "The sign-in popup was closed before authentication finished.";
+    case "auth/account-exists-with-different-credential":
+      return "This email already uses another sign-in provider. Sign in with that provider first.";
+    default:
+      return "Firebase sign-in could not be completed. Check the provider settings and try again.";
+  }
+}
+
 async function initialize() {
-  const providerButtons = [...document.querySelectorAll("[data-connection]")];
-  const hasAuthConfig = typeof config?.domain === "string" && config.domain.length > 0 &&
-    typeof config?.clientId === "string" && config.clientId.length > 0;
-  if (!hasAuthConfig) {
+  const providerButtons = [...document.querySelectorAll("[data-provider]")];
+  let auth;
+  try {
+    auth = getGameSphereAuth(window.GAMESPHERE_CONFIG?.firebase);
+    await setPersistence(auth, browserLocalPersistence);
+  } catch (error) {
+    console.error("Could not initialize Firebase Authentication:", error);
     providerButtons.forEach(button => { button.disabled = true; });
     setupNote.hidden = false;
-    showStatus("Authentication provider configuration is missing.", true);
+    showStatus("Firebase Authentication could not be initialized.", true);
     return;
   }
 
-  auth0Client = await createAuth0Client({
-    domain: config.domain,
-    clientId: config.clientId,
-    cacheLocation: "memory",
-    authorizationParams: { redirect_uri: callbackUrl }
+  onAuthStateChanged(auth, user => {
+    if (user) {
+      showSignedIn(user);
+    } else {
+      signinContent.hidden = false;
+      accountPanel.hidden = true;
+    }
+  }, error => {
+    console.error("Could not observe Firebase Authentication state:", error);
+    showStatus("Could not check your Firebase sign-in session.", true);
   });
 
   for (const button of providerButtons) {
-    const provider = button.dataset.connection;
-    button.disabled = !configuredConnection(provider);
-    if (!configuredConnection(provider)) {
-      button.title = provider === "epic"
-        ? "Epic Games needs a configured custom Auth0 connection."
-        : "This Auth0 connection is not configured.";
-    }
+    const providerName = button.dataset.provider;
+    button.disabled = false;
     button.addEventListener("click", async () => {
-      if (!configuredConnection(provider)) return;
+      const provider = createFirebaseAuthProvider(providerName);
+      if (!provider) {
+        button.disabled = true;
+        return;
+      }
       button.disabled = true;
-      showStatus(`Connecting to ${button.textContent.trim().replace(/^Continue with /, "").replace(/^Sign in with /, "")}…`);
+      showStatus(`Connecting to ${providerNames[providerName]}…`);
       try {
-        await auth0Client.loginWithRedirect({
-          authorizationParams: {
-            connection: config.connections[provider],
-            redirect_uri: callbackUrl,
-            ...(provider === "gamesphere" ? { screen_hint: "login" } : {})
-          },
-          appState: { returnTo }
-        });
+        const credential = await signInWithPopup(auth, provider);
+        showSignedIn(credential.user);
       } catch (error) {
-        console.error("Could not start Auth0 sign-in:", error);
-        showStatus("Could not start sign-in. Check the Auth0 configuration and try again.", true);
+        console.error(`Firebase ${providerNames[providerName]} sign-in failed:`, error);
+        showStatus(firebaseErrorMessage(error), true);
+      } finally {
         button.disabled = false;
       }
     });
   }
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.has("error")) {
-    showStatus(params.get("error_description") || "Sign-in was cancelled or could not be completed.", true);
-    window.history.replaceState({}, document.title, "/signin.html");
-  } else if (params.has("code") && params.has("state")) {
+  document.getElementById("signout-button").addEventListener("click", async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
     try {
-      const { appState } = await auth0Client.handleRedirectCallback();
-      const user = await auth0Client.getUser();
-      window.history.replaceState({}, document.title, "/signin.html");
-      if (!user) throw new Error("Auth0 completed the callback without returning a user profile.");
-      if (appState?.returnTo && appState.returnTo.startsWith("/") &&
-          !appState.returnTo.startsWith("//") && !appState.returnTo.includes("\\")) {
-        document.getElementById("continue-link").href = appState.returnTo;
-      }
-      await showSignedIn(user);
+      await signOut(auth);
+      showStatus("You have signed out.");
     } catch (error) {
-      console.error("Auth0 sign-in callback failed:", error);
-      showStatus("Sign-in could not be completed. Verify the Auth0 callback URL and try again.", true);
-      window.history.replaceState({}, document.title, "/signin.html");
+      console.error("Firebase sign-out failed:", error);
+      showStatus("Could not sign out. Please try again.", true);
+    } finally {
+      button.disabled = false;
     }
-  } else {
-    try {
-      await auth0Client.getTokenSilently();
-      const user = await auth0Client.getUser();
-      if (user) await showSignedIn(user);
-    } catch (error) {
-      if (error.error !== "login_required" && error.error !== "missing_refresh_token") {
-        console.error("Could not restore the Auth0 session:", error);
-        showStatus("Could not check your sign-in session. You can still try signing in.", true);
-      }
-    }
-  }
-
-  document.getElementById("signout-button").addEventListener("click", () => {
-    auth0Client.logout({
-      logoutParams: { returnTo: new URL("/signin.html", window.location.origin).href }
-    });
   });
 }
 
 initialize().catch(error => {
-  console.error("Could not initialize Auth0:", error);
+  console.error("Could not initialize Firebase sign-in:", error);
   setupNote.hidden = false;
-  showStatus("Authentication could not be initialized. Check the Auth0 domain and client ID.", true);
+  showStatus("Firebase Authentication could not be initialized.", true);
 });

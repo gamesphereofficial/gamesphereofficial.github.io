@@ -32,6 +32,18 @@ function parseAppUrl(value) {
 
 const appUrl = parseAppUrl(config.appUrl);
 const auth0Domain = typeof config.auth0Domain === "string" ? config.auth0Domain.trim() : "";
+const firebaseAuthDomain = typeof config.firebaseAuthDomain === "string" ? config.firebaseAuthDomain.trim() : "";
+
+function isFirebaseAuthUrl(value) {
+  try {
+    const destination = new URL(value);
+    return destination.protocol === "https:" &&
+      destination.hostname === firebaseAuthDomain &&
+      destination.pathname.startsWith("/__/auth/");
+  } catch {
+    return false;
+  }
+}
 
 function isTrustedNavigation(value) {
   let destination;
@@ -44,14 +56,20 @@ function isTrustedNavigation(value) {
   if (destination.protocol !== "https:") return false;
   if (destination.origin === appUrl.origin) return true;
   if (auth0Domain && destination.hostname === auth0Domain) return true;
+  if (isFirebaseAuthUrl(destination.href)) return true;
 
   return new Set([
     "accounts.google.com",
+    "github.com",
+    "www.github.com",
     "login.microsoftonline.com",
     "login.live.com",
     "login.yahoo.com",
     "www.facebook.com",
     "appleid.apple.com",
+    "twitter.com",
+    "api.twitter.com",
+    "x.com",
     "www.epicgames.com",
     "accounts.epicgames.com"
   ]).has(destination.hostname);
@@ -88,8 +106,23 @@ async function createMainWindow() {
   });
 
   window.webContents.setWindowOpenHandler(({ url }) => {
+    if (isFirebaseAuthUrl(url)) return { action: "allow" };
     openExternalHttps(url);
     return { action: "deny" };
+  });
+
+  window.webContents.on("did-create-window", authWindow => {
+    authWindow.webContents.on("will-navigate", (event, url) => {
+      if (!isTrustedNavigation(url)) {
+        event.preventDefault();
+        openExternalHttps(url);
+      }
+    });
+    authWindow.webContents.setWindowOpenHandler(({ url }) => {
+      if (isFirebaseAuthUrl(url)) return { action: "allow" };
+      openExternalHttps(url);
+      return { action: "deny" };
+    });
   });
 
   window.webContents.on("will-navigate", (event, url) => {

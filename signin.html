@@ -56,17 +56,19 @@
         <h1 id="page-title">Sign in</h1>
         <p class="intro">Choose an account to continue to GameSphere.</p>
         <div class="provider-list" aria-label="Sign-in providers">
-          <button class="provider-button" type="button" data-connection="google"><span class="provider-mark">G</span>Continue with Google</button>
-          <button class="provider-button" type="button" data-connection="microsoft"><span class="provider-mark">M</span>Continue with Microsoft</button>
-          <button class="provider-button" type="button" data-connection="yahoo"><span class="provider-mark">Y</span>Continue with Yahoo</button>
-          <button class="provider-button" type="button" data-connection="facebook"><span class="provider-mark">f</span>Continue with Facebook</button>
-          <button class="provider-button" type="button" data-connection="apple"><span class="provider-mark">A</span>Continue with Apple</button>
-          <button class="provider-button" type="button" data-connection="epic"><span class="provider-mark">E</span>Continue with Epic Games</button>
+          <button class="provider-button" type="button" data-provider="google"><span class="provider-mark">G</span>Continue with Google</button>
+          <button class="provider-button" type="button" data-provider="facebook"><span class="provider-mark">f</span>Continue with Facebook</button>
+          <button class="provider-button" type="button" data-provider="twitter"><span class="provider-mark">X</span>Continue with X / Twitter</button>
+          <button class="provider-button" type="button" data-provider="github"><span class="provider-mark">GH</span>Continue with GitHub</button>
+          <button class="provider-button" type="button" data-provider="yahoo"><span class="provider-mark">Y</span>Continue with Yahoo</button>
+          <button class="provider-button" type="button" data-provider="apple"><span class="provider-mark">A</span>Continue with Apple</button>
+          <button class="provider-button" type="button" data-provider="microsoft"><span class="provider-mark">M</span>Continue with Microsoft</button>
+          <button class="provider-button" type="button" disabled title="Game Center requires a native Apple app integration."><span class="provider-mark">GC</span>Game Center — mobile app only</button>
+          <button class="provider-button" type="button" disabled title="Google Play Games requires a native Android app integration."><span class="provider-mark">GP</span>Google Play Games — mobile app only</button>
         </div>
-        <div class="divider">OR</div>
-        <button class="provider-button gamesphere-button" id="gamesphere-signin" type="button" data-connection="gamesphere"><span class="provider-mark">◈</span>Sign in with GameSphere</button>
+        <p class="setup-note">Game Center and Google Play Games need native Apple/Android app APIs and a custom Firebase token flow, so they are not available on this web sign-in.</p>
         <p class="status" id="signin-status" role="status" aria-live="polite"></p>
-        <p class="setup-note" id="setup-note" hidden>Sign-in is not configured yet. The site owner must configure Auth0 and enable the selected provider connection before sign-in can be used.</p>
+        <p class="setup-note" id="setup-note" hidden>Firebase sign-in is not configured. Check the Firebase web app configuration and enable the selected provider under Authentication → Sign-in method.</p>
       </div>
       <div class="account-panel" id="account-panel" hidden>
         <div class="eyebrow">You are signed in</div>
