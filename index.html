@@ -174,6 +174,269 @@
     .toast.show{opacity:1;transform:translateY(0)}.file-input{display:none}[hidden]{display:none!important}
     @media(max-width:800px){.nav{gap:17px}.search{width:150px}.game-grid,.saved-games-grid{grid-template-columns:repeat(2,1fr)}.lower-grid{grid-template-columns:1fr}.hero{padding:43px 35px}}
     @media(max-width:560px){.shell{width:min(100% - 30px,440px)}.topbar{height:auto;min-height:68px;flex-wrap:wrap;padding:9px 0}.nav{display:flex;order:3;flex:0 0 100%;justify-content:space-between;overflow-x:auto;gap:18px;padding:8px 0 5px}.nav a{flex:none;white-space:nowrap}.nav a.active:after{bottom:-5px}.account{gap:7px}.search{width:105px}.hero{min-height:410px;padding:32px 23px;background-position:58% center}h1{font-size:47px;letter-spacing:-2.5px}.section{padding-top:34px}.app-page{min-height:calc(100vh - 120px);padding-bottom:34px}.page-intro{padding:22px}.game-grid,.saved-games-grid{grid-template-columns:repeat(2,1fr);gap:11px}.cover{height:130px}.card-info{padding:11px}.upload-panel{align-items:flex-start}.upload-row{align-items:flex-start;flex-direction:column}.makecode-panel,.scratch-panel{margin:-12px 0 34px;padding:20px}.retro-panel{margin-bottom:34px;padding:20px}.makecode-link-row,.scratch-upload-row,.retro-upload-row,.downloadable-upload-row{align-items:stretch;flex-direction:column}.makecode-link-row>.button,.makecode-file-label,.retro-upload-row>.button,.retro-file-label{width:100%}.makecode-controls{gap:6px}.makecode-controls strong{flex-basis:100%}.scratch-stage canvas{width:100%;max-height:100%}.download-card{align-items:flex-start;flex-wrap:wrap;gap:13px;padding:16px}.download-brand-mark{width:46px;height:46px;border-radius:13px;font-size:24px}.download-details{flex-basis:calc(100% - 60px)}.download-button{width:100%}.downloadable-grid{grid-template-columns:1fr}.downloadable-publish{padding:20px}.downloadable-card{align-items:flex-start;flex-wrap:wrap}.downloadable-button{width:100%;text-align:center;display:grid;place-items:center}.footer{gap:10px;flex-direction:column}.game-modal{padding:8px}.game-modal-panel{height:100%;border-radius:11px}.launcher-card-button{padding:8px 9px;font-size:10px}}
+
+    :root{
+      --bg:#080914;--panel:#111326;--text:#f7f5ff;--muted:#a6a8c0;
+      --purple:#a17bff;--cyan:#62eee1;--line:rgba(207,200,255,.13);
+      --pink:#ff70bd;--surface:rgba(18,19,42,.78)
+    }
+    html{scroll-padding-top:96px}
+    body{
+      min-height:100vh;
+      isolation:isolate;
+      background:
+        radial-gradient(ellipse at 12% 9%,rgba(94,57,195,.21),transparent 30rem),
+        radial-gradient(ellipse at 92% 43%,rgba(23,131,157,.12),transparent 34rem),
+        linear-gradient(180deg,#090a18 0%,#080914 58%,#0d0e1d 100%);
+      background-attachment:fixed
+    }
+    body:before{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;content:"";
+      background-image:radial-gradient(rgba(226,219,255,.25) .65px,transparent .65px);
+      background-size:34px 34px;opacity:.13;
+      mask-image:linear-gradient(180deg,#000,transparent 82%)
+    }
+    .shell{width:min(1280px,calc(100% - 64px))}
+    .topbar{
+      height:82px;justify-content:space-between;gap:22px;
+      border-bottom-color:rgba(207,200,255,.12);
+      background:rgba(8,9,20,.82);backdrop-filter:blur(22px);
+      box-shadow:0 12px 40px rgba(2,3,14,.18)
+    }
+    .brand{flex:none;gap:12px;font-size:21px;white-space:nowrap}
+    .brand-mark{
+      width:39px;height:39px;border:1px solid rgba(255,255,255,.25);border-radius:13px;
+      background:linear-gradient(145deg,#c59aff,#7554eb 70%,#5746c9);
+      box-shadow:0 0 28px rgba(146,105,255,.48),inset 0 1px 0 rgba(255,255,255,.38)
+    }
+    .nav{flex:1;justify-content:center;gap:clamp(14px,2.1vw,30px);font-size:13px}
+    .nav a{white-space:nowrap;transition:color .18s ease}
+    .nav a.active:after{height:3px;bottom:-32px;border-radius:999px;box-shadow:0 0 14px var(--purple)}
+    .account{flex:none;gap:10px}
+    .search{
+      width:clamp(150px,17vw,220px);height:42px;border-radius:13px;
+      border-color:rgba(207,200,255,.17);background:rgba(255,255,255,.055)
+    }
+    .search:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(161,123,255,.16)}
+    .signin-link{min-height:42px;padding:0 16px;border-radius:13px;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08)}
+    .hero{
+      min-height:620px;margin-top:27px;padding:58px 62px 24px;border-radius:30px;
+      align-items:stretch;justify-content:space-between;flex-direction:column;gap:34px;
+      border:1px solid rgba(224,215,255,.2);
+      background:
+        linear-gradient(90deg,rgba(8,9,20,.96) 0%,rgba(8,9,20,.87) 37%,rgba(8,9,20,.32) 100%),
+        linear-gradient(0deg,rgba(8,9,20,.69),transparent 62%),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1800&q=85") center 48%/cover;
+      box-shadow:0 30px 100px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)
+    }
+    .hero:after{
+      background:
+        radial-gradient(ellipse at 82% 17%,rgba(255,92,190,.21),transparent 24%),
+        radial-gradient(ellipse at 52% 72%,rgba(98,238,225,.09),transparent 38%);
+      mix-blend-mode:screen
+    }
+    .hero-layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(290px,.78fr);align-items:center;gap:36px;flex:1}
+    .hero-copy{max-width:620px}
+    .hero-copy .eyebrow{display:flex;align-items:center;gap:10px;color:#8ef7ed;letter-spacing:2.4px}
+    .hero-copy .eyebrow:before{width:22px;height:1px;content:"";background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .hero h1{max-width:660px;margin:20px 0 19px;font-size:clamp(54px,7vw,86px);line-height:.98;letter-spacing:-5px;text-wrap:balance}
+    .gradient-text{background-image:linear-gradient(100deg,#d2b6ff 3%,#9f82ff 45%,#69f1e4 100%)}
+    .hero-copy p{max-width:480px;color:#d0cede;font-size:16px;line-height:1.75}
+    .hero-actions{gap:12px;margin-top:29px}
+    .button{
+      min-height:48px;border-radius:14px;padding:0 19px;
+      background:linear-gradient(110deg,#b38aff,#7959f3 72%,#6354dc);
+      box-shadow:0 10px 28px rgba(117,84,241,.3),inset 0 1px 0 rgba(255,255,255,.25);
+      transition:transform .2s ease,filter .2s ease,box-shadow .2s ease
+    }
+    .button:hover{transform:translateY(-3px);filter:brightness(1.09);box-shadow:0 15px 34px rgba(117,84,241,.38)}
+    .button.secondary{border-color:rgba(226,218,255,.24);background:rgba(12,13,28,.5);backdrop-filter:blur(10px)}
+    .hero-showcase{
+      width:min(100%,390px);justify-self:end;padding:23px;border:1px solid rgba(232,224,255,.26);
+      border-radius:24px;background:linear-gradient(145deg,rgba(29,25,55,.78),rgba(10,12,28,.73));
+      box-shadow:0 26px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.13);
+      backdrop-filter:blur(18px);transform:rotate(1.2deg)
+    }
+    .showcase-status{display:flex;align-items:center;gap:9px;color:#b9ffef;font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase}
+    .showcase-status:before{width:8px;height:8px;border-radius:50%;content:"";background:#65f0b4;box-shadow:0 0 13px #65f0b4;animation:status-pulse 2s infinite}
+    @keyframes status-pulse{50%{box-shadow:0 0 4px #65f0b4;opacity:.58}}
+    .hero-showcase h2{margin:17px 0 7px;font:700 25px/1.1 "Space Grotesk",sans-serif;letter-spacing:-1px}
+    .hero-showcase>p{margin:0 0 16px;color:#aaa9c2;font-size:12px;line-height:1.6}
+    .showcase-links{display:grid;gap:9px}
+    .showcase-link{
+      min-height:60px;display:grid;grid-template-columns:38px 1fr 22px;align-items:center;gap:11px;
+      padding:9px 11px;border:1px solid rgba(226,218,255,.12);border-radius:14px;
+      background:rgba(255,255,255,.045);transition:transform .18s,border-color .18s,background .18s
+    }
+    .showcase-link:hover{transform:translateX(4px);border-color:rgba(161,123,255,.58);background:rgba(161,123,255,.1)}
+    .showcase-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:linear-gradient(145deg,rgba(161,123,255,.35),rgba(98,238,225,.12));color:#d8c8ff;font-size:17px}
+    .showcase-link strong{display:block;font:600 12px "Space Grotesk",sans-serif}
+    .showcase-link small{display:block;margin-top:3px;color:#a6a6c1;font-size:10px}
+    .showcase-arrow{color:#c8b7ff;font-size:16px}
+    .hero-rail{
+      position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);
+      border-top:1px solid rgba(236,229,255,.2);padding-top:16px
+    }
+    .hero-rail a{display:flex;align-items:center;gap:10px;padding:3px 14px;color:#c9c8da;font-size:11px;font-weight:600;transition:color .18s}
+    .hero-rail a:first-child{padding-left:0}
+    .hero-rail a+a{border-left:1px solid rgba(236,229,255,.16)}
+    .hero-rail a:hover{color:#fff}
+    .rail-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .rail-dot.purple{background:var(--purple);box-shadow:0 0 12px var(--purple)}
+    .rail-dot.pink{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+    .section{padding-top:54px}
+    .page-intro{
+      position:relative;overflow:hidden;padding:38px;border-color:rgba(207,200,255,.17);border-radius:24px;
+      background:radial-gradient(ellipse at 88% 0,rgba(155,117,255,.24),transparent 43%),linear-gradient(120deg,rgba(26,26,52,.96),rgba(14,15,32,.92));
+      box-shadow:0 22px 65px rgba(0,0,0,.18)
+    }
+    .page-intro:after{position:absolute;right:-18px;bottom:-112px;width:250px;height:250px;border:1px solid rgba(161,123,255,.15);border-radius:50%;content:"";box-shadow:0 0 0 25px rgba(161,123,255,.025),0 0 0 55px rgba(161,123,255,.02)}
+    .page-intro h1{font-size:clamp(36px,4.5vw,52px);letter-spacing:-2.7px}
+    .page-intro p{font-size:15px}
+    .section-head{margin-bottom:22px}
+    .section-head h2{font-size:25px;letter-spacing:-.8px}
+    .section-head p{font-size:13px}
+    .text-link{color:#c4a8ff}
+    .game-grid,.saved-games-grid{gap:20px}
+    .game-card{
+      border-color:rgba(207,200,255,.14);border-radius:19px;
+      background:linear-gradient(145deg,rgba(22,24,49,.97),rgba(14,15,31,.97));
+      box-shadow:0 14px 36px rgba(0,0,0,.18);
+      transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
+    }
+    .game-card:hover{transform:translateY(-7px);border-color:rgba(161,123,255,.62);box-shadow:0 22px 44px rgba(0,0,0,.3),0 0 26px rgba(126,91,245,.13)}
+    .cover{height:190px;background-color:#17182e}
+    .cover:after{inset:28% 0 0;background:linear-gradient(transparent,rgba(12,13,28,.94))}
+    .cover-1,.cover-2,.cover-3,.cover-4{transition:transform .45s ease,filter .45s ease}
+    .game-card:hover .cover-1,.game-card:hover .cover-2,.game-card:hover .cover-3,.game-card:hover .cover-4{filter:saturate(1.2);transform:scale(1.025)}
+    .tag{border-color:rgba(238,232,255,.23);border-radius:999px;background:rgba(8,9,20,.74);padding:6px 10px;letter-spacing:.8px;backdrop-filter:blur(8px)}
+    .play-icon{bottom:11px;width:39px;height:39px;background:linear-gradient(135deg,#b58dff,#7653ef);box-shadow:0 5px 20px rgba(0,0,0,.42),0 0 18px rgba(161,123,255,.38)}
+    .card-info{padding:16px 16px 17px}
+    .card-info h3{font-size:16px;letter-spacing:-.25px}
+    .card-meta{align-items:center;font-size:12px}
+    .rating{color:#ffe28c}
+    .game-player-card{border-color:rgba(98,238,225,.2)}
+    .game-player-card .cover{background-image:radial-gradient(ellipse at 50% 20%,rgba(98,238,225,.2),transparent 50%),linear-gradient(135deg,#17182e,#0c1025)}
+    .game-player-card #gameCanvas{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+    .lower-grid{gap:20px}
+    .upload-panel,.community-panel,.makecode-panel,.scratch-panel,.retro-panel,.downloadable-publish{
+      border-color:rgba(207,200,255,.16);border-radius:20px;
+      background:radial-gradient(ellipse at 100% 0,rgba(113,81,213,.12),transparent 42%),linear-gradient(145deg,rgba(24,25,51,.96),rgba(14,15,31,.96));
+      box-shadow:0 17px 46px rgba(0,0,0,.2)
+    }
+    .community-stat{gap:25px}
+    .community-stat strong{color:#eee8ff}
+    .upload-symbol{border:1px solid rgba(161,123,255,.28);background:linear-gradient(145deg,rgba(161,123,255,.3),rgba(98,238,225,.12));box-shadow:0 0 24px rgba(161,123,255,.13)}
+    .download-card,.downloadable-card{
+      border-color:rgba(207,200,255,.15);border-radius:18px;
+      background:linear-gradient(110deg,rgba(25,26,52,.95),rgba(15,16,34,.95));
+      box-shadow:0 12px 34px rgba(0,0,0,.16)
+    }
+    .download-brand-mark{border-color:rgba(207,200,255,.22)}
+    .downloadable-publish{margin-top:30px}
+    .downloadable-publish h2{font-size:22px;letter-spacing:-.5px}
+    input,select{transition:border-color .18s ease,box-shadow .18s ease}
+    input:focus,select:focus{outline:none;border-color:var(--purple)!important;box-shadow:0 0 0 3px rgba(161,123,255,.15)}
+    button:focus-visible,a:focus-visible,label[for]:focus-visible{
+      outline:2px solid #8ef7ed;outline-offset:3px
+    }
+    .footer{margin-top:22px;border-color:rgba(207,200,255,.14);color:#9a9bb5}
+    @media(max-width:980px){
+      .shell{width:min(100% - 40px,900px)}
+      .topbar{gap:14px}
+      .nav{gap:15px}
+      .nav a{font-size:12px}
+      .search{width:150px}
+      .hero{min-height:580px;padding:44px 38px 22px}
+      .hero-layout{grid-template-columns:minmax(0,1fr) minmax(250px,.78fr);gap:22px}
+      .hero-showcase{padding:18px}
+      .hero h1{font-size:clamp(50px,7vw,70px)}
+    }
+    @media(max-width:760px){
+      .shell{width:min(100% - 32px,680px)}
+      .topbar{height:auto;min-height:72px;flex-wrap:wrap;justify-content:space-between;padding:11px 0}
+      .brand{font-size:19px}
+      .nav{order:3;flex:0 0 100%;justify-content:flex-start;gap:24px;overflow-x:auto;padding:10px 2px 6px}
+      .nav a{font-size:12px}
+      .nav a.active:after{bottom:-8px}
+      .account{margin-left:auto}
+      .search{width:min(28vw,190px)}
+      .hero{min-height:0;margin-top:18px;padding:38px 30px 18px}
+      .hero-layout{grid-template-columns:1fr}
+      .hero-copy{max-width:600px}
+      .hero-showcase{width:100%;max-width:520px;justify-self:start;transform:none}
+      .showcase-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .showcase-link{grid-template-columns:34px 1fr;gap:8px;padding:8px}
+      .showcase-icon{width:33px;height:33px}
+      .showcase-arrow{display:none}
+      .hero h1{font-size:clamp(52px,10vw,76px)}
+      .hero-rail{margin-top:0}
+      .game-grid,.saved-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:560px){
+      .shell{width:min(100% - 28px,440px)}
+      .topbar{gap:7px;padding:9px 0}
+      .brand{font-size:17px;gap:8px}
+      .brand-mark{width:34px;height:34px;border-radius:11px}
+      .account{gap:6px}
+      .search{width:clamp(98px,31vw,145px);height:38px;padding:0 9px;font-size:12px}
+      .signin-link{min-height:38px;padding:0 10px;font-size:11px}
+      .nav{justify-content:space-between;gap:8px;overflow:visible;font-size:10px}
+      .nav a{font-size:10px}
+      .nav::-webkit-scrollbar{display:none}
+      .hero{padding:31px 21px 16px;border-radius:23px;gap:25px;background-position:58% center}
+      .hero h1{font-size:clamp(45px,12vw,60px);letter-spacing:-3.2px}
+      .hero-copy p{font-size:14px}
+      .hero-actions{gap:9px}
+      .hero-actions .button{min-height:43px;padding:0 13px;font-size:11px}
+      .hero-showcase{padding:16px;border-radius:19px}
+      .hero-showcase h2{font-size:22px}
+      .showcase-links{grid-template-columns:1fr}
+      .showcase-link{grid-template-columns:36px 1fr 20px;padding:8px 10px}
+      .showcase-arrow{display:block}
+      .hero-rail{grid-template-columns:1fr;gap:8px;padding-top:12px}
+      .hero-rail a,.hero-rail a:first-child{padding:4px 0;border:0}
+      .section{padding-top:36px}
+      .page-intro{padding:24px 21px;border-radius:20px}
+      .page-intro h1{font-size:37px}
+      .section-head h2{font-size:21px}
+      .game-grid,.saved-games-grid{gap:11px}
+      .cover{height:132px}
+      .card-info{padding:11px}
+      .card-info h3{font-size:14px}
+      .card-meta{gap:5px;font-size:10px}
+      .save-slot-panel{gap:6px}
+      .save-slot-panel select{max-width:145px}
+      .lower-grid{padding-bottom:35px}
+      .upload-panel,.community-panel,.makecode-panel,.scratch-panel,.retro-panel,.downloadable-publish{padding:19px;border-radius:17px}
+      .upload-panel{align-items:flex-start}
+      .upload-row{align-items:flex-start;flex-direction:column}
+      .makecode-panel,.scratch-panel{margin:-12px 0 34px}
+      .retro-panel{margin-bottom:34px}
+      .makecode-link-row,.scratch-upload-row,.retro-upload-row,.downloadable-upload-row{align-items:stretch;flex-direction:column}
+      .makecode-link-row>.button,.makecode-file-label,.retro-upload-row>.button,.retro-file-label{width:100%}
+      .makecode-controls{gap:6px}
+      .makecode-controls strong{flex-basis:100%}
+      .scratch-stage canvas{width:100%;max-height:100%}
+      .download-card{align-items:flex-start;flex-wrap:wrap;gap:13px;padding:16px}
+      .download-brand-mark{width:46px;height:46px;border-radius:13px;font-size:24px}
+      .download-details{flex-basis:calc(100% - 60px)}
+      .download-button{width:100%}
+      .downloadable-grid{grid-template-columns:1fr}
+      .downloadable-card{align-items:flex-start;flex-wrap:wrap}
+      .downloadable-button{width:100%;text-align:center;display:grid;place-items:center}
+      .footer{gap:10px;flex-direction:column}
+      .game-modal{padding:8px}
+      .game-modal-panel{height:100%;border-radius:11px}
+      .launcher-card-button{padding:8px 9px;font-size:10px}
+    }
+    @media(max-width:360px){
+      .nav{justify-content:flex-start;gap:18px;overflow-x:auto}
+      .nav a{font-size:11px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    }
   </style>
 </head>
 <body>
@@ -185,12 +448,25 @@
 
   <main class="shell">
     <section class="hero app-page" id="discover" aria-label="Discover GameSphere">
-      <div class="hero-copy">
-        <div class="eyebrow">Your next favorite game is here</div>
-        <h1>Play beyond<br>the <span class="gradient-text">ordinary.</span></h1>
-        <p>Discover fresh worlds made by independent creators. Find your next obsession, or bring your own game to the Sphere.</p>
-        <div class="hero-actions"><a class="button" href="#trending">Explore games <span>↗</span></a><a class="button secondary" href="#publish">Publish a game</a><a class="button secondary" href="#download">Download app</a></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">Your next favorite game is here</div>
+          <h1>Play beyond<br>the <span class="gradient-text">ordinary.</span></h1>
+          <p>Discover fresh worlds made by independent creators. Find your next obsession, or bring your own game to the Sphere.</p>
+          <div class="hero-actions"><a class="button" href="#trending">Explore games <span>↗</span></a><a class="button secondary" href="#publish">Publish a game</a><a class="button secondary" href="#download">Download app</a></div>
+        </div>
+        <aside class="hero-showcase" aria-label="Ways to play on GameSphere">
+          <div class="showcase-status">The arcade is open</div>
+          <h2>Pick your next world.</h2>
+          <p>No install. No waiting room. Just choose a game and jump in.</p>
+          <div class="showcase-links">
+            <a class="showcase-link" href="#trending"><span class="showcase-icon" aria-hidden="true">▶</span><span><strong>Play in your browser</strong><small>Explore community games</small></span><span class="showcase-arrow" aria-hidden="true">↗</span></a>
+            <a class="showcase-link" href="#publish"><span class="showcase-icon" aria-hidden="true">⌁</span><span><strong>Retro + arcade classics</strong><small>Bring your own game files</small></span><span class="showcase-arrow" aria-hidden="true">↗</span></a>
+            <a class="showcase-link" href="#extras"><span class="showcase-icon" aria-hidden="true">↓</span><span><strong>Take games with you</strong><small>Browse community downloads</small></span><span class="showcase-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
       </div>
+      <nav class="hero-rail" aria-label="Explore GameSphere"><a href="#trending"><span class="rail-dot"></span>Play community games</a><a href="#publish"><span class="rail-dot purple"></span>MakeCode, Scratch &amp; retro</a><a href="#extras"><span class="rail-dot pink"></span>Downloadable game files</a></nav>
     </section>
 
     <section class="section app-page" id="trending" aria-labelledby="public-games-title" hidden>
@@ -360,7 +636,7 @@
           <input class="file-input" id="thumb-input" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
         </div>
       </div>
-      <aside class="community-panel"><h2>Built by players, for players.</h2><p>GameSphere is a home for curious minds, experimental games, and the people who make them.</p><div class="community-stat"><div><strong>1.2k+</strong><span>indie games</span></div><div><strong>48k+</strong><span>players</span></div><div><strong>Always</strong><span>discovering</span></div></div></aside>
+      <aside class="community-panel"><h2>Built by players, for players.</h2><p>GameSphere is a home for curious minds, experimental games, and the people who make them.</p><div class="community-stat"><div><strong>PLAY</strong><span>in your browser</span></div><div><strong>CREATE</strong><span>and share games</span></div><div><strong>EXPLORE</strong><span>community extras</span></div></div></aside>
       </div>
       <section class="scratch-panel" aria-labelledby="scratch-title">
         <h2 id="scratch-title">Play Scratch projects</h2>
