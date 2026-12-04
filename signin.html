@@ -32,6 +32,14 @@
     .provider-mark{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#ffffff13;color:#ded3ff;font:700 12px "Space Grotesk",sans-serif}
     .divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#858aa2;font-size:11px}
     .divider:before,.divider:after{content:"";height:1px;flex:1;background:var(--line)}
+    .auth-form{display:grid;gap:10px}
+    .auth-input{width:100%;min-height:45px;border:1px solid #ffffff20;border-radius:10px;padding:0 12px;background:#090b17;color:var(--text);font:inherit;font-size:13px}
+    .auth-input:focus{outline:2px solid #a17bff;outline-offset:1px}
+    .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .auth-actions .provider-button{min-height:42px}
+    .auth-text-button{border:0;background:none;color:#c7b4ff;font:600 12px "DM Sans",sans-serif;cursor:pointer}
+    .auth-text-button:hover{text-decoration:underline}
+    .phone-code-form[hidden]{display:none}
     .gamesphere-button{background:linear-gradient(110deg,#a679ff,#7858ec);border-color:transparent}
     .gamesphere-button:not(:disabled):hover{background:linear-gradient(110deg,#b28aff,#8969f4)}
     .status{min-height:22px;margin:14px 0 0;text-align:center}
@@ -55,18 +63,36 @@
         <div class="eyebrow">Welcome to the Sphere</div>
         <h1 id="page-title">Sign in</h1>
         <p class="intro">Choose an account to continue to GameSphere.</p>
+        <form class="auth-form" id="email-form">
+          <label for="email-input">Email</label>
+          <input class="auth-input" id="email-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="password-input">Password</label>
+          <input class="auth-input" id="password-input" type="password" autocomplete="current-password" minlength="6" required>
+          <div class="auth-actions">
+            <button class="provider-button gamesphere-button" id="email-signin-button" type="submit">Sign in with email</button>
+            <button class="provider-button" id="email-create-button" type="button">Create account</button>
+          </div>
+          <button class="auth-text-button" id="password-reset-button" type="button">Forgot password?</button>
+        </form>
+        <div class="divider">OR</div>
+        <form class="auth-form" id="phone-form">
+          <label for="phone-input">Phone number with country code</label>
+          <input class="auth-input" id="phone-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="+15551234567" required>
+          <button class="provider-button" id="phone-send-button" type="submit">Send verification code</button>
+        </form>
+        <form class="auth-form phone-code-form" id="phone-code-form" hidden>
+          <label for="phone-code-input">SMS verification code</label>
+          <input class="auth-input" id="phone-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required>
+          <button class="provider-button gamesphere-button" id="phone-verify-button" type="submit">Verify and sign in</button>
+          <button class="auth-text-button" id="phone-resend-button" type="button">Use a different phone number</button>
+        </form>
+        <div id="phone-recaptcha"></div>
+        <div class="divider">OR CONTINUE WITH</div>
         <div class="provider-list" aria-label="Sign-in providers">
           <button class="provider-button" type="button" data-provider="google"><span class="provider-mark">G</span>Continue with Google</button>
-          <button class="provider-button" type="button" data-provider="facebook"><span class="provider-mark">f</span>Continue with Facebook</button>
-          <button class="provider-button" type="button" data-provider="twitter"><span class="provider-mark">X</span>Continue with X / Twitter</button>
           <button class="provider-button" type="button" data-provider="github"><span class="provider-mark">GH</span>Continue with GitHub</button>
           <button class="provider-button" type="button" data-provider="yahoo"><span class="provider-mark">Y</span>Continue with Yahoo</button>
-          <button class="provider-button" type="button" data-provider="apple"><span class="provider-mark">A</span>Continue with Apple</button>
-          <button class="provider-button" type="button" data-provider="microsoft"><span class="provider-mark">M</span>Continue with Microsoft</button>
-          <button class="provider-button" type="button" disabled title="Game Center requires a native Apple app integration."><span class="provider-mark">GC</span>Game Center — mobile app only</button>
-          <button class="provider-button" type="button" disabled title="Google Play Games requires a native Android app integration."><span class="provider-mark">GP</span>Google Play Games — mobile app only</button>
         </div>
-        <p class="setup-note">Game Center and Google Play Games need native Apple/Android app APIs and a custom Firebase token flow, so they are not available on this web sign-in.</p>
         <p class="status" id="signin-status" role="status" aria-live="polite"></p>
         <p class="setup-note" id="setup-note" hidden>Firebase sign-in is not configured. Check the Firebase web app configuration and enable the selected provider under Authentication → Sign-in method.</p>
       </div>

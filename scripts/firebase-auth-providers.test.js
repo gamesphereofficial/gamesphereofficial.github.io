@@ -5,12 +5,8 @@ import { createFirebaseAuthProvider } from "./firebase-auth-providers.js";
 test("creates Firebase OAuth providers for the supported web sign-in methods", () => {
   const providers = {
     google: "google.com",
-    facebook: "facebook.com",
-    twitter: "twitter.com",
     github: "github.com",
-    yahoo: "yahoo.com",
-    apple: "apple.com",
-    microsoft: "microsoft.com"
+    yahoo: "yahoo.com"
   };
 
   for (const [name, providerId] of Object.entries(providers)) {
@@ -18,7 +14,8 @@ test("creates Firebase OAuth providers for the supported web sign-in methods", (
   }
 });
 
-test("does not pretend native Game Center or Play Games sign-in works on the web", () => {
-  assert.equal(createFirebaseAuthProvider("gamecenter"), null);
-  assert.equal(createFirebaseAuthProvider("playgames"), null);
+test("does not expose providers outside the requested sign-in set", () => {
+  for (const name of ["facebook", "twitter", "apple", "microsoft", "gamecenter", "playgames"]) {
+    assert.equal(createFirebaseAuthProvider(name), null);
+  }
 });

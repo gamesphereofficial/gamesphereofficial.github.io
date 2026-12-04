@@ -24,7 +24,7 @@ https://gamesphereofficial.github.io
 
 ## GameSphere sign-in
 
-GameSphere account sign-in uses Firebase Authentication for Google, Facebook, X/Twitter, GitHub, Yahoo, Apple, and Microsoft. Enable each provider in Firebase Console under Authentication → Sign-in method, and add `gamesphereofficial.github.io` to Authentication → Settings → Authorized domains. The Firebase web app configuration in `scripts/build.mjs` is public client configuration, not a service-account credential. Game Center and Google Play Games require native app APIs and a custom token flow, so their web sign-in buttons are disabled. This change only replaces GameSphere account authentication; existing game storage is unchanged.
+GameSphere account sign-in uses Firebase Authentication for Email/Password, Phone, Google, GitHub, and Yahoo. The sign-in page exposes only these methods. Enable each provider in Firebase Console under Authentication → Sign-in method, and add `gamesphereofficial.github.io` to Authentication → Settings → Authorized domains. Phone sign-in also requires Firebase's reCAPTCHA verification and an allowed SMS region. The Firebase web app configuration in `scripts/build.mjs` is public client configuration, not a service-account credential. Other Firebase provider settings are left unchanged but are not offered on the GameSphere sign-in page.
 
 ## Project Status
 
