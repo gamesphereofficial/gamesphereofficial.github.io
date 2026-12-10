@@ -95,6 +95,10 @@
     .makecode-stage{position:relative;min-height:0;flex:1;overflow:hidden;background:#080a12;outline:none}.makecode-simulator-frame,.makecode-compiler-frame,.makecode-source-frame{width:100%;height:100%;border:0;background:#080a12}
     .makecode-simulator-frame{pointer-events:none}.makecode-compiler-frame{position:absolute;width:1px;height:1px;left:-10000px;top:0;opacity:0}
     .makecode-player-status{margin:0;padding:8px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5}
+    .arcade-game-stage{position:relative;min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;container-type:size;background:#080a12}
+    .arcade-game-stage #gameCanvas{display:block;width:min(100%,960px);height:auto;max-height:100%;aspect-ratio:21/11;object-fit:contain;touch-action:none}
+    @supports (width:1cqh){.arcade-game-stage #gameCanvas{width:min(100%,1200px,190.909cqh)}}
+    .arcade-game-stage:fullscreen{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#080a12}
     .scratch-panel{margin:-28px 0 58px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#171a30,#101222);padding:24px}
     .scratch-panel h2{margin:0 0 8px;font:600 19px "Space Grotesk",sans-serif}.scratch-panel p{max-width:760px;margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
     .scratch-upload-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.scratch-upload-status{min-height:18px;margin:12px 0 0!important;font-size:12px!important}
@@ -316,7 +320,7 @@
     .card-info h3{font-size:16px;letter-spacing:-.25px}
     .card-meta{align-items:center;font-size:12px}
     .rating{color:#ffe28c}
-    .game-player-card{border-color:rgba(98,238,225,.2)}
+    .game-player-card{border-color:rgba(98,238,225,.2);cursor:pointer}
     .game-player-card .cover{background-image:radial-gradient(ellipse at 50% 20%,rgba(98,238,225,.2),transparent 50%),linear-gradient(135deg,#17182e,#0c1025)}
     .game-player-card #gameCanvas{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
     .lower-grid{gap:20px}
@@ -477,6 +481,7 @@
           <div class="cover cover-upload" id="thumbnailPreview">
             <span class="tag">PLAY NOW</span>
             <canvas id="gameCanvas" width="420" height="220" aria-label="Playable mini-game"></canvas>
+            <button class="launcher-card-button local-play" id="arcade-game-play" type="button">Play game</button>
             <button class="launcher-card-button local-play" id="local-play-button" type="button" hidden>Play locally</button>
             <button class="launcher-card-button online-publish" id="card-launcher-button" type="button" hidden>Publish online</button>
           </div>
@@ -724,6 +729,13 @@
       </div>
     </div>
   </section>
+  <section class="game-modal" id="arcade-game-modal" role="dialog" aria-modal="true" aria-labelledby="arcade-game-title" hidden>
+    <div class="game-modal-panel">
+      <header class="game-modal-head"><h2 id="arcade-game-title">My Arcade Game</h2><div class="game-modal-actions"><button class="game-modal-fullscreen" id="arcade-game-fullscreen" type="button" aria-label="Enter full screen">⛶ Full screen</button><button class="game-modal-close" id="arcade-game-close" type="button" aria-label="Close My Arcade Game">×</button></div></header>
+      <div class="arcade-game-stage" id="arcade-game-stage" tabindex="0" role="application" aria-label="My Arcade Game. Move your mouse or touch to collect gems."></div>
+      <p class="makecode-player-status" id="arcade-game-status" role="status">Move your mouse or touch to collect gems.</p>
+    </div>
+  </section>
   <section class="game-modal" id="makecode-game-modal" role="dialog" aria-modal="true" aria-labelledby="makecode-game-title" hidden>
     <div class="game-modal-panel">
       <header class="game-modal-head"><h2 id="makecode-game-title">MakeCode Arcade game</h2><div class="game-modal-actions"><button class="game-modal-fullscreen" id="makecode-game-fullscreen" type="button" aria-label="Enter full screen">⛶ Full screen</button><button class="game-modal-close" id="makecode-game-close" type="button" aria-label="Close MakeCode game">×</button></div></header>
@@ -812,6 +824,14 @@
     const thumbnailPreview=document.getElementById("thumbnailPreview");
     const gameTitle=document.getElementById("gameTitle");
     const canvas=document.getElementById("gameCanvas");
+    const arcadeCanvasParent=canvas.parentElement;
+    const arcadeCanvasNextSibling=canvas.nextSibling;
+    const arcadePlayButton=document.getElementById("arcade-game-play");
+    const arcadeModal=document.getElementById("arcade-game-modal");
+    const arcadeTitle=document.getElementById("arcade-game-title");
+    const arcadeStage=document.getElementById("arcade-game-stage");
+    const arcadeCloseButton=document.getElementById("arcade-game-close");
+    const arcadeFullscreenButton=document.getElementById("arcade-game-fullscreen");
     const cardLauncherButton=document.getElementById("card-launcher-button");
     const localPlayButton=document.getElementById("local-play-button");
     const gameTag=document.querySelector("#thumbnailPreview .tag");
@@ -1217,6 +1237,7 @@
       }
 
       const fileName = file.name.replace(/\.[^.]+$/, "") || "My Game";
+      arcadePlayButton.hidden = true;
       currentGameName = fileName;
       uploadedGameZip = file;
       gameTitle.textContent = fileName;
@@ -1285,6 +1306,7 @@
       }
 
       const fileName = file.name.replace(/\.html?$/i, "") || "My Game";
+      arcadePlayButton.hidden = true;
       currentGameName = fileName;
       gameTitle.textContent = fileName;
       localPlayButton.hidden = false;
@@ -1486,6 +1508,80 @@
       for(let i=0;i<6;i++) spawnGem();
     }
 
+    function openArcadeGame(){
+      if(gameOver) resetGame();
+      arcadeTitle.textContent=currentGameName;
+      arcadeStage.append(canvas);
+      arcadeModal.hidden=false;
+      document.body.classList.add("local-game-open");
+      lastTime=performance.now();
+      arcadeStage.focus();
+    }
+
+    async function closeArcadeGame(){
+      if(document.fullscreenElement===arcadeStage){
+        try{
+          await document.exitFullscreen();
+        }catch(error){
+          console.error("Could not exit arcade game full screen:",error);
+          showToast(`Could not exit full screen: ${error.message}`);
+          return;
+        }
+      }
+      arcadeCanvasParent.insertBefore(canvas,arcadeCanvasNextSibling);
+      arcadeModal.hidden=true;
+      document.body.classList.remove("local-game-open");
+      arcadePlayButton.focus();
+    }
+
+    function updateArcadeFullscreenButton(){
+      const isFullscreen=document.fullscreenElement===arcadeStage;
+      arcadeFullscreenButton.textContent=isFullscreen ? "⛶ Exit full screen" : "⛶ Full screen";
+      arcadeFullscreenButton.setAttribute("aria-label",isFullscreen ? "Exit full screen" : "Enter full screen");
+      arcadeFullscreenButton.setAttribute("aria-pressed",String(isFullscreen));
+    }
+
+    async function toggleArcadeFullscreen(){
+      try{
+        if(document.fullscreenElement===arcadeStage){
+          await document.exitFullscreen();
+        }else{
+          if(typeof arcadeStage.requestFullscreen!=="function"){
+            throw new Error("Fullscreen is not supported by this browser.");
+          }
+          await arcadeStage.requestFullscreen();
+        }
+        updateArcadeFullscreenButton();
+      }catch(error){
+        console.error("Could not change arcade game full screen:",error);
+        showToast(`Could not change full screen: ${error.message}`);
+      }
+    }
+
+    arcadePlayButton.addEventListener("click",event=>{
+      event.stopPropagation();
+      openArcadeGame();
+    });
+    arcadeCloseButton.addEventListener("click",closeArcadeGame);
+    arcadeFullscreenButton.addEventListener("click",toggleArcadeFullscreen);
+    arcadeModal.addEventListener("click",event=>{
+      if(event.target===arcadeModal) closeArcadeGame();
+    });
+    document.addEventListener("fullscreenchange",updateArcadeFullscreenButton);
+    updateArcadeFullscreenButton();
+    document.addEventListener("keydown",event=>{
+      if(event.key!=="Escape" || arcadeModal.hidden) return;
+      if(document.fullscreenElement===arcadeStage){
+        event.preventDefault();
+        document.exitFullscreen().catch(error=>{
+          console.error("Could not exit arcade game full screen:",error);
+          showToast(`Could not exit full screen: ${error.message}`);
+        });
+      }else{
+        closeArcadeGame();
+      }
+    });
+
     saveSlotSelect.addEventListener("change",updateSaveSlotControls);
     saveSlotButton.addEventListener("click",()=>{
       const slot=selectedSaveSlot();
@@ -1544,22 +1640,27 @@
     });
     updateSaveSlotControls();
 
-    canvas.addEventListener("mousemove",event=>{
+    function moveArcadePlayer(event){
       const rect=canvas.getBoundingClientRect();
       const x=(event.clientX-rect.left)*(canvas.width/rect.width);
       const y=(event.clientY-rect.top)*(canvas.height/rect.height);
       player.x=x;
       player.y=y;
-    });
+    }
 
-    function update(dt){
+    canvas.addEventListener("pointermove",moveArcadePlayer);
+    canvas.addEventListener("pointerdown",moveArcadePlayer);
+
+    function update(dt,isPlaying){
       if(gameOver) return;
 
-      timeLeft -= dt;
-      if(timeLeft <= 0){
-        timeLeft=0;
-        gameOver=true;
-        showToast(`Game over! Final score: ${score}`);
+      if(isPlaying){
+        timeLeft -= dt;
+        if(timeLeft <= 0){
+          timeLeft=0;
+          gameOver=true;
+          showToast(`Game over! Final score: ${score}`);
+        }
       }
 
       for(let i=gems.length-1;i>=0;i--){
@@ -1572,7 +1673,7 @@
         const dx = gems[i].x - player.x;
         const dy = gems[i].y - player.y;
         const dist = Math.hypot(dx,dy);
-        if(dist < player.radius + gems[i].radius){
+        if(isPlaying && dist < player.radius + gems[i].radius){
           score++;
           scoreValue.textContent=String(score);
           gems.splice(i,1);
@@ -1628,7 +1729,7 @@
     function gameLoop(timestamp){
       const dt = (timestamp - lastTime) / 1000 || 0.016;
       lastTime = timestamp;
-      update(dt);
+      update(dt,!arcadeModal.hidden);
       draw();
       requestAnimationFrame(gameLoop);
     }
@@ -1646,6 +1747,8 @@
 
     document.querySelectorAll(".game-card").forEach(card=>card.addEventListener("click",event=>{
       if(card.classList.contains("game-player-card")) {
+        if(arcadePlayButton.hidden || event.target.closest("button,select,input,label")) return;
+        openArcadeGame();
         return;
       }
       if (card.classList.contains("published-game-card")) return;
