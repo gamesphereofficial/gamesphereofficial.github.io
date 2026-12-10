@@ -17,7 +17,8 @@
     "scratch-audio": "^2.0.275",
     "scratch-render": "^2.2.84",
     "scratch-storage": "^6.2.1",
-    "scratch-vm": "^5.0.300"
+    "scratch-vm": "^5.0.300",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "brfs": "^2.0.2",

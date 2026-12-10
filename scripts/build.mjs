@@ -66,6 +66,25 @@ const browserConfig = `window.GAMESPHERE_CONFIG = ${JSON.stringify({
 await writeFile("gamesphere-config.js", browserConfig, "utf8");
 await writeFile("dist/gamesphere-config.js", browserConfig, "utf8");
 await build({
+  entryPoints: ["scripts/featured-game-runtime.js"],
+  bundle: true,
+  format: "iife",
+  globalName: "GameSphereFeaturedGameRuntime",
+  platform: "browser",
+  target: ["es2020"],
+  outfile: "featured-game-runtime.js"
+});
+await copyFile("featured-game-runtime.js", "dist/featured-game-runtime.js");
+await build({
+  entryPoints: ["scripts/featured-games.js"],
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: ["es2020"],
+  outfile: "featured-games.js"
+});
+await copyFile("featured-games.js", "dist/featured-games.js");
+await build({
   entryPoints: ["scripts/local-game.js"],
   bundle: true,
   format: "iife",
