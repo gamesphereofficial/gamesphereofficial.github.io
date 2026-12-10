@@ -1,5 +1,6 @@
 import AudioEngine from "scratch-audio";
 import ScratchRender from "../node_modules/scratch-render/src/RenderWebGL.js";
+import ScratchSVGRenderer from "scratch-svg-renderer";
 import { ScratchStorage } from "scratch-storage";
 import VirtualMachine from "scratch-vm";
 import { validateScratchProject } from "./scratch-project.js";
@@ -22,6 +23,7 @@ export async function playScratchProject(buffer, canvas, onStatus) {
 
   const activeVm = new VirtualMachine();
   vm = activeVm;
+  activeVm.attachV2BitmapAdapter(new ScratchSVGRenderer.BitmapAdapter());
   activeVm.attachRenderer(renderer);
   activeVm.attachAudioEngine(audioEngine);
   activeVm.attachStorage(storage);
@@ -35,7 +37,8 @@ export async function playScratchProject(buffer, canvas, onStatus) {
     onStatus("Scratch project ready. Use the green flag or stop button above.");
   } catch (error) {
     if (vm === activeVm) stopScratchProject();
-    throw new Error(`Could not load this Scratch project: ${error.message}`);
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Could not load this Scratch project: ${message}`);
   }
 }
 
