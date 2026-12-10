@@ -98,8 +98,9 @@
     .scratch-panel{margin:-28px 0 58px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#171a30,#101222);padding:24px}
     .scratch-panel h2{margin:0 0 8px;font:600 19px "Space Grotesk",sans-serif}.scratch-panel p{max-width:760px;margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
     .scratch-upload-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.scratch-upload-status{min-height:18px;margin:12px 0 0!important;font-size:12px!important}
-    .scratch-stage{min-height:0;flex:1;display:grid;place-items:center;overflow:auto;background:#080a12}
+    .scratch-stage{min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;container-type:size;background:#080a12}
     .scratch-stage canvas{width:min(100%,960px);height:auto;max-height:100%;aspect-ratio:4/3;image-rendering:pixelated}
+    @supports (width:1cqh){.scratch-stage canvas{width:min(100%,960px,133.333cqh)}}
     .scratch-control{min-height:36px;border:1px solid var(--line);border-radius:8px;padding:0 11px;background:#ffffff0b;color:var(--text);font-size:12px;font-weight:700;cursor:pointer}
     .scratch-control:hover{background:#7858ec}
     .retro-panel{margin:0 0 58px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#171a30,#101222);padding:24px}
@@ -417,7 +418,6 @@
       .makecode-link-row>.button,.makecode-file-label,.retro-upload-row>.button,.retro-file-label{width:100%}
       .makecode-controls{gap:6px}
       .makecode-controls strong{flex-basis:100%}
-      .scratch-stage canvas{width:100%;max-height:100%}
       .download-card{align-items:flex-start;flex-wrap:wrap;gap:13px;padding:16px}
       .download-brand-mark{width:46px;height:46px;border-radius:13px;font-size:24px}
       .download-details{flex-basis:calc(100% - 60px)}
