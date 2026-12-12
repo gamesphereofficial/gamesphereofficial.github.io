@@ -35,6 +35,9 @@ const scratchRenderPlugin = {
 };
 
 await mkdir("dist", { recursive: true });
+await mkdir("dist/games/neon-guardian", { recursive: true });
+await copyFile("games/neon-guardian/index.html", "dist/games/neon-guardian/index.html");
+await copyFile("games/neon-guardian/README.md", "dist/games/neon-guardian/README.md");
 await copyFile("index.html", "dist/index.html");
 await copyFile("favicon.png", "dist/favicon.png");
 await copyFile("favicon.ico", "dist/favicon.ico");
